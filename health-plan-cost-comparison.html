@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Plan Cost Comparison: Which Plan Costs Less? | Plain Policy</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Free calculator to compare the real yearly cost of two health insurance plans in a light, typical and heavy medical year.">
+<link rel="canonical" href="https://plain-policy.github.io/health-plan-cost-comparison.html">
+<meta property="og:title" content="Health Plan Cost Comparison: Which Plan Costs Less? | Plain Policy">
+<meta property="og:description" content="Free calculator to compare the real yearly cost of two health insurance plans in a light, typical and heavy medical year.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="logo" href="index.html"><span class="mark">PP</span> Plain Policy</a>
+<button class="menu" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="guides.html">Guides</a><a href="tools.html">Calculators</a><a href="category-final-expense.html">Funeral Planning</a><a href="insurance-match.html">Find Coverage</a></nav></div></header>
+<div class="wrap"></div>
+<main class="wrap layout"><article class="art"><nav class="crumb"><a href="index.html">Home</a> &rsaquo; <a href="tools.html">Calculators</a></nav>
+<h1>Health Plan Cost Comparison: Which Plan Costs Less?</h1><p class="lead">Enter two plans and three possible years of medical bills. The calculator shows which plan costs less in each case.</p>
+
+<div class="toolbox"><div class="two"><div><h3>Plan A</h3><div class="fields"><label>Monthly premium ($)<input id="pra" type="number" inputmode="decimal" min="0" step="any" value="300"></label><label>Deductible ($)<input id="dea" type="number" inputmode="decimal" min="0" step="any" value="500"></label><label>Your coinsurance after the deductible (%)<input id="coa" type="number" inputmode="decimal" min="0" step="any" value="20"></label><label>Out-of-pocket maximum ($)<input id="mxa" type="number" inputmode="decimal" min="0" step="any" value="4000"></label></div></div><div><h3>Plan B</h3><div class="fields"><label>Monthly premium ($)<input id="prb" type="number" inputmode="decimal" min="0" step="any" value="200"></label><label>Deductible ($)<input id="deb" type="number" inputmode="decimal" min="0" step="any" value="3000"></label><label>Your coinsurance after the deductible (%)<input id="cob" type="number" inputmode="decimal" min="0" step="any" value="20"></label><label>Out-of-pocket maximum ($)<input id="mxb" type="number" inputmode="decimal" min="0" step="any" value="7000"></label></div></div></div><h3>Covered medical bills in a year</h3><div class="fields"><label>A light year ($)<input id="s1" type="number" inputmode="decimal" min="0" step="any" value="500"></label><label>A typical year ($)<input id="s2" type="number" inputmode="decimal" min="0" step="any" value="3000"></label><label>A heavy year ($)<input id="s3" type="number" inputmode="decimal" min="0" step="any" value="20000"></label></div><div id="res"></div><p id="msg" class="big"></p></div>
+
+<h2>What this comparison leaves out</h2><p>The model assumes all care is covered and in network. It ignores copays, prescription tiers, employer contributions to a health savings account and tax effects. Check that your doctors and drugs are covered by each plan, and use the numbers as a guide to the yearly cost and not as a prediction.</p><p>See <a href="articles/health-insurance-terms-explained.html">health insurance terms explained</a> and <a href="articles/hmo-ppo-epo-hdhp-compared.html">HMO, PPO, EPO and HDHP compared</a>.</p>
+
+<p class="note">Results are estimates based on what you enter and on simple assumptions. Everything runs in your browser and nothing you type is sent to us or stored. This article is general information for education. It is not legal, tax, financial or insurance advice, and rules differ by state, country and policy. Read your own policy and talk to a licensed professional about your situation.</p>
+
+<a class="cta" href="insurance-match.html"><strong>Not sure what you need?</strong><span>Take the free 6-question quiz and get a personal list of coverages to look at.</span></a>
+
+</article>
+<aside class="side"><a class="cta" href="insurance-match.html"><strong>Which insurance do you need?</strong><span>6 quick questions. Free, no signup.</span></a><div class="box"><strong>Free calculators</strong><a href="life-insurance-calculator.html">Life Insurance Calculator</a><a href="funeral-cost-planner.html">Funeral Cost Planner</a><a href="health-plan-cost-comparison.html">Health Plan Cost Comparison</a><a href="deductible-breakeven-calculator.html">Deductible Break-Even Calculator</a><a href="claim-or-not-calculator.html">Should I File a Claim? Calculator</a><a href="home-contents-estimator.html">Home Contents Estimator</a></div><div class="box"><strong>Popular guides</strong><a href="articles/how-much-does-a-funeral-cost.html">How Much Does a Funeral Cost? Burial and Cremation Prices Explained</a><a href="articles/term-vs-whole-life-insurance.html">Term vs Whole Life Insurance: Which One Fits You?</a><a href="articles/car-insurance-coverage-types.html">Car Insurance Coverage Types Explained in Plain English</a><a href="articles/health-insurance-terms-explained.html">Health Insurance Terms Explained: Premium, Deductible, Copay and More</a></div></aside></main>
+<script>var $=function(i){return document.getElementById(i)};
+function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+function usd(x){return (x<0?'-':'')+'$'+Math.round(Math.abs(x)).toLocaleString('en-US')}
+function cards(rows){return rows.map(function(r){return '<div><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>'}).join('')}
+function wire(ids,fn){ids.forEach(function(i){$(i).oninput=fn;$(i).onchange=fn});fn()}
+function pay(b,d,c,m){var x=b<=d?b:d+c*(b-d);return Math.min(m,x)}
+function calc(){var P={},k;['a','b'].forEach(function(p){P[p]={pr:num('pr'+p)*12,d:num('de'+p),c:Math.min(100,num('co'+p))/100,m:num('mx'+p)||1e12}});
+var rows=[['A light year',num('s1')],['A typical year',num('s2')],['A heavy year',num('s3')]],h='<table class="tbl"><thead><tr><th>Year</th><th>Plan A total</th><th>Plan B total</th><th>Cheaper</th></tr></thead><tbody>';
+rows.forEach(function(r){var a=P.a.pr+pay(r[1],P.a.d,P.a.c,P.a.m),b=P.b.pr+pay(r[1],P.b.d,P.b.c,P.b.m);h+='<tr><td>'+r[0]+' ('+usd(r[1])+')</td><td>'+usd(a)+'</td><td>'+usd(b)+'</td><td>'+(Math.abs(a-b)<1?'Same':a<b?'Plan A by '+usd(b-a):'Plan B by '+usd(a-b))+'</td></tr>'});
+$('res').innerHTML=h+'</tbody></table>';
+$('msg').textContent='Total = 12 months of premiums plus what you pay toward covered care, capped at the out-of-pocket maximum.'}
+wire(['pra','dea','coa','mxa','prb','deb','cob','mxb','s1','s2','s3'],calc);</script>
+
+<footer class="foot"><div class="wrap">
+<div class="fgrid"><div><strong>Plain Policy</strong><p>Insurance explained in plain English. Plain Policy is an independent educational website. We are not an insurance company, agent or broker and we do not sell insurance.</p></div>
+<div><strong>Topics</strong><a href="category-final-expense.html">Final Expense</a><a href="category-life-insurance.html">Life Insurance</a><a href="category-car-insurance.html">Car Insurance</a><a href="category-health-insurance.html">Health Insurance</a><a href="category-home-renters.html">Home and Renters</a><a href="category-more-coverage.html">More Coverage</a><a href="category-insurance-basics.html">Insurance Basics</a></div>
+<div><strong>Site</strong><a href="resources.html">Official Resources</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a></div></div>
+<p class="copy">&copy; 2026 Plain Policy. All rights reserved. Advertising may appear on this site and is clearly labeled.</p></div></footer>
+
+<script src="assets/site.js"></script>
+<script src="https://trafficpulse-live.github.io/t.js" data-site="plain" async></script>
+</body>
+</html>

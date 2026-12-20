@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deductible Break-Even Calculator | Plain Policy</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Free calculator that shows how many claim-free years it takes for a higher insurance deductible to pay off.">
+<link rel="canonical" href="https://plain-policy.github.io/deductible-breakeven-calculator.html">
+<meta property="og:title" content="Deductible Break-Even Calculator | Plain Policy">
+<meta property="og:description" content="Free calculator that shows how many claim-free years it takes for a higher insurance deductible to pay off.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="logo" href="index.html"><span class="mark">PP</span> Plain Policy</a>
+<button class="menu" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="guides.html">Guides</a><a href="tools.html">Calculators</a><a href="category-final-expense.html">Funeral Planning</a><a href="insurance-match.html">Find Coverage</a></nav></div></header>
+<div class="wrap"></div>
+<main class="wrap layout"><article class="art"><nav class="crumb"><a href="index.html">Home</a> &rsaquo; <a href="tools.html">Calculators</a></nav>
+<h1>Deductible Break-Even Calculator</h1><p class="lead">Compare two quotes that differ only in the deductible and see how long the higher deductible takes to pay off.</p>
+
+<div class="toolbox"><div class="fields"><label>Yearly premium with the LOWER deductible ($)<input id="p1" type="number" inputmode="decimal" min="0" step="any" value="1400"></label><label>The lower deductible ($)<input id="d1" type="number" inputmode="decimal" min="0" step="any" value="500"></label><label>Yearly premium with the HIGHER deductible ($)<input id="p2" type="number" inputmode="decimal" min="0" step="any" value="1250"></label><label>The higher deductible ($)<input id="d2" type="number" inputmode="decimal" min="0" step="any" value="1000"></label></div><div id="res" class="results"></div><p id="msg" class="big"></p></div>
+
+<h2>How to read the result</h2><p>A higher deductible lowers your premium but raises what you pay each time you make a claim. If the yearly savings are small compared with the extra deductible, the higher deductible takes many claim-free years to pay off. Also ask yourself whether you could pay the higher deductible on the day of a claim.</p><p>Related reading: <a href="articles/car-insurance-coverage-types.html">car insurance coverage types</a> and <a href="articles/lower-your-car-insurance-premium.html">how to lower your premium</a>.</p>
+
+<p class="note">Results are estimates based on what you enter and on simple assumptions. Everything runs in your browser and nothing you type is sent to us or stored. This article is general information for education. It is not legal, tax, financial or insurance advice, and rules differ by state, country and policy. Read your own policy and talk to a licensed professional about your situation.</p>
+
+<a class="cta" href="insurance-match.html"><strong>Not sure what you need?</strong><span>Take the free 6-question quiz and get a personal list of coverages to look at.</span></a>
+
+</article>
+<aside class="side"><a class="cta" href="insurance-match.html"><strong>Which insurance do you need?</strong><span>6 quick questions. Free, no signup.</span></a><div class="box"><strong>Free calculators</strong><a href="life-insurance-calculator.html">Life Insurance Calculator</a><a href="funeral-cost-planner.html">Funeral Cost Planner</a><a href="health-plan-cost-comparison.html">Health Plan Cost Comparison</a><a href="deductible-breakeven-calculator.html">Deductible Break-Even Calculator</a><a href="claim-or-not-calculator.html">Should I File a Claim? Calculator</a><a href="home-contents-estimator.html">Home Contents Estimator</a></div><div class="box"><strong>Popular guides</strong><a href="articles/how-much-does-a-funeral-cost.html">How Much Does a Funeral Cost? Burial and Cremation Prices Explained</a><a href="articles/term-vs-whole-life-insurance.html">Term vs Whole Life Insurance: Which One Fits You?</a><a href="articles/car-insurance-coverage-types.html">Car Insurance Coverage Types Explained in Plain English</a><a href="articles/health-insurance-terms-explained.html">Health Insurance Terms Explained: Premium, Deductible, Copay and More</a></div></aside></main>
+<script>var $=function(i){return document.getElementById(i)};
+function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+function usd(x){return (x<0?'-':'')+'$'+Math.round(Math.abs(x)).toLocaleString('en-US')}
+function cards(rows){return rows.map(function(r){return '<div><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>'}).join('')}
+function wire(ids,fn){ids.forEach(function(i){$(i).oninput=fn;$(i).onchange=fn});fn()}
+function calc(){var p1=num('p1'),d1=num('d1'),p2=num('p2'),d2=num('d2'),save=p1-p2,extra=d2-d1;
+if(extra<=0){$('res').innerHTML='';$('msg').textContent='Enter a higher deductible that is bigger than the lower one.';return}
+var be=save>0?extra/save:null;
+$('res').innerHTML=cards([['You save each year',usd(save)],['Extra you pay in a claim',usd(extra)],['Break-even',be?be.toFixed(1)+' years':'never']]);
+$('msg').textContent=save<=0?'The higher deductible does not lower your premium here, so it only adds risk.':'The higher deductible costs less overall if you expect to go more than '+be.toFixed(1)+' years between claims. If you may claim sooner, the lower deductible is cheaper.'}
+wire(['p1','d1','p2','d2'],calc);</script>
+
+<footer class="foot"><div class="wrap">
+<div class="fgrid"><div><strong>Plain Policy</strong><p>Insurance explained in plain English. Plain Policy is an independent educational website. We are not an insurance company, agent or broker and we do not sell insurance.</p></div>
+<div><strong>Topics</strong><a href="category-final-expense.html">Final Expense</a><a href="category-life-insurance.html">Life Insurance</a><a href="category-car-insurance.html">Car Insurance</a><a href="category-health-insurance.html">Health Insurance</a><a href="category-home-renters.html">Home and Renters</a><a href="category-more-coverage.html">More Coverage</a><a href="category-insurance-basics.html">Insurance Basics</a></div>
+<div><strong>Site</strong><a href="resources.html">Official Resources</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a></div></div>
+<p class="copy">&copy; 2026 Plain Policy. All rights reserved. Advertising may appear on this site and is clearly labeled.</p></div></footer>
+
+<script src="assets/site.js"></script>
+<script src="https://trafficpulse-live.github.io/t.js" data-site="plain" async></script>
+</body>
+</html>

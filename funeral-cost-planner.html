@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funeral Cost Planner: Add Up Burial or Cremation Costs | Plain Policy</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Free funeral cost planner. Enter your quotes for burial or cremation, add cemetery and other costs and see how much is still to cover.">
+<link rel="canonical" href="https://plain-policy.github.io/funeral-cost-planner.html">
+<meta property="og:title" content="Funeral Cost Planner: Add Up Burial or Cremation Costs | Plain Policy">
+<meta property="og:description" content="Free funeral cost planner. Enter your quotes for burial or cremation, add cemetery and other costs and see how much is still to cover.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="logo" href="index.html"><span class="mark">PP</span> Plain Policy</a>
+<button class="menu" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="guides.html">Guides</a><a href="tools.html">Calculators</a><a href="category-final-expense.html">Funeral Planning</a><a href="insurance-match.html">Find Coverage</a></nav></div></header>
+<div class="wrap"></div>
+<main class="wrap layout"><article class="art"><nav class="crumb"><a href="index.html">Home</a> &rsaquo; <a href="tools.html">Calculators</a></nav>
+<h1>Funeral Cost Planner: Add Up Burial or Cremation Costs</h1><p class="lead">Add up the real quotes you collect, compare them with the national median and see how much is still to cover.</p>
+
+<div class="toolbox"><div class="fields"><label class="full">Type of arrangement<select id="ft"><option value="burial">Burial</option><option value="cremation">Cremation</option></select></label></div><button class="btn alt" id="med" type="button">Start from the national median</button><p class="meta">Fills in the national median funeral home price from the NFDA 2023 study. Replace it with the real number from each General Price List you collect.</p><div class="fields"><label>Funeral home services and merchandise ($)<small class="hint">Total from the General Price List</small><input id="fh" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Burial vault or grave liner ($)<input id="vault" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Cemetery plot or niche ($)<input id="plot" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Opening and closing the grave ($)<input id="open" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Headstone or marker ($)<input id="stone" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Flowers and printed programs ($)<input id="fl" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Obituary notice ($)<input id="ob" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Officiant, musician or celebrant ($)<input id="off" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Reception and food ($)<input id="rec" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Death certificates and other fees ($)<input id="cert" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Other costs ($)<input id="oth" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label>Money already set aside: savings or insurance ($)<input id="set" type="number" inputmode="decimal" min="0" step="any" value="0"></label></div><div id="res" class="results"></div><p id="msg" class="big"></p></div>
+
+<h2>How to use this planner</h2><p>Ask at least three funeral homes for their General Price List and enter each total in turn. Then add the costs that are usually separate: the cemetery, a headstone, flowers, printing and fees. Leave blank anything that does not apply to your plans. The result shows what is still to cover after the money you have set aside.</p><p>Not sure where to start? Read <a href="articles/how-much-does-a-funeral-cost.html">how much a funeral costs</a>, learn about <a href="articles/funeral-general-price-list.html">your rights to a General Price List</a> and see <a href="articles/how-to-pay-for-a-funeral.html">how families pay</a>.</p>
+
+<p class="note">Results are estimates based on what you enter and on simple assumptions. Everything runs in your browser and nothing you type is sent to us or stored. This article is general information for education. It is not legal, tax, financial or insurance advice, and rules differ by state, country and policy. Read your own policy and talk to a licensed professional about your situation.</p>
+
+<a class="cta" href="insurance-match.html"><strong>Not sure what you need?</strong><span>Take the free 6-question quiz and get a personal list of coverages to look at.</span></a>
+
+</article>
+<aside class="side"><a class="cta" href="insurance-match.html"><strong>Which insurance do you need?</strong><span>6 quick questions. Free, no signup.</span></a><div class="box"><strong>Free calculators</strong><a href="life-insurance-calculator.html">Life Insurance Calculator</a><a href="funeral-cost-planner.html">Funeral Cost Planner</a><a href="health-plan-cost-comparison.html">Health Plan Cost Comparison</a><a href="deductible-breakeven-calculator.html">Deductible Break-Even Calculator</a><a href="claim-or-not-calculator.html">Should I File a Claim? Calculator</a><a href="home-contents-estimator.html">Home Contents Estimator</a></div><div class="box"><strong>Popular guides</strong><a href="articles/how-much-does-a-funeral-cost.html">How Much Does a Funeral Cost? Burial and Cremation Prices Explained</a><a href="articles/term-vs-whole-life-insurance.html">Term vs Whole Life Insurance: Which One Fits You?</a><a href="articles/car-insurance-coverage-types.html">Car Insurance Coverage Types Explained in Plain English</a><a href="articles/health-insurance-terms-explained.html">Health Insurance Terms Explained: Premium, Deductible, Copay and More</a></div></aside></main>
+<script>var $=function(i){return document.getElementById(i)};
+function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+function usd(x){return (x<0?'-':'')+'$'+Math.round(Math.abs(x)).toLocaleString('en-US')}
+function cards(rows){return rows.map(function(r){return '<div><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>'}).join('')}
+function wire(ids,fn){ids.forEach(function(i){$(i).oninput=fn;$(i).onchange=fn});fn()}
+var M={burial:{fh:8300,vault:1695,txt:'funeral with viewing and burial'},cremation:{fh:6280,vault:0,txt:'funeral with viewing and cremation'}};
+var ids=['fh','vault','plot','open','stone','fl','ob','off','rec','cert','oth'];
+function calc(){var t=$('ft').value,tot=0;ids.forEach(function(i){tot+=num(i)});var set=num('set'),gap=Math.max(0,tot-set);
+$('res').innerHTML=cards([['Estimated total',usd(tot)],['Already set aside',usd(set)],['Still to cover',usd(gap)]]);
+var fh=num('fh'),m=M[t].fh,s='National median for a '+M[t].txt+': '+usd(m)+' (funeral home charges, NFDA 2023). ';
+if(fh>0){var d=fh-m;s+=d>0?'Your funeral home number is '+usd(d)+' above that median.':d<0?'Your funeral home number is '+usd(-d)+' below that median.':'Your funeral home number matches that median.'}
+else{s+='Enter your quote above to compare it.'}
+$('msg').textContent=s}
+$('med').onclick=function(){var t=$('ft').value;$('fh').value=M[t].fh;$('vault').value=M[t].vault;calc()};
+wire(ids.concat(['ft','set']),calc);</script>
+
+<footer class="foot"><div class="wrap">
+<div class="fgrid"><div><strong>Plain Policy</strong><p>Insurance explained in plain English. Plain Policy is an independent educational website. We are not an insurance company, agent or broker and we do not sell insurance.</p></div>
+<div><strong>Topics</strong><a href="category-final-expense.html">Final Expense</a><a href="category-life-insurance.html">Life Insurance</a><a href="category-car-insurance.html">Car Insurance</a><a href="category-health-insurance.html">Health Insurance</a><a href="category-home-renters.html">Home and Renters</a><a href="category-more-coverage.html">More Coverage</a><a href="category-insurance-basics.html">Insurance Basics</a></div>
+<div><strong>Site</strong><a href="resources.html">Official Resources</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a></div></div>
+<p class="copy">&copy; 2026 Plain Policy. All rights reserved. Advertising may appear on this site and is clearly labeled.</p></div></footer>
+
+<script src="assets/site.js"></script>
+<script src="https://trafficpulse-live.github.io/t.js" data-site="plain" async></script>
+</body>
+</html>
