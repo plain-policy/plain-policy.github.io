@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Funeral Planning Notes | Plain Policy</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Your personal funeral planning notes.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://plain-policy.github.io/fe/result.html">
+<meta property="og:title" content="Your Funeral Planning Notes | Plain Policy">
+<meta property="og:description" content="Your personal funeral planning notes.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="logo" href="../index.html"><span class="mark">PP</span> Plain Policy</a>
+<button class="menu" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">&#9776;</button>
+<nav class="nav"><a href="../index.html">Home</a><a href="../guides.html">Guides</a><a href="../tools.html">Calculators</a><a href="../category-final-expense.html">Funeral Planning</a><a href="../insurance-match.html">Find Coverage</a></nav></div></header>
+<div class="wrap"></div>
+<main class="wrap layout"><article class="art">
+<nav class="crumb"><a href="../index.html">Home</a> &rsaquo; <a href="../final-expense-quiz.html">Funeral Planning Quiz</a> &rsaquo; Your plan</nav>
+<h1>Your funeral planning notes</h1><p class="lead">What to plan for, based on your answers.</p>
+
+<div class="box wide" id="plan"></div>
+
+<h2>Your next steps</h2><ol id="steps"></ol>
+
+<a class="cta" href="../funeral-cost-planner.html"><strong>Funeral cost planner</strong><span>Add up your own quotes and see how much is still to cover.</span></a>
+<p class="note">National medians come from the National Funeral Directors Association 2023 General Price List study and describe funeral home charges only. Cemetery, headstone and other costs are usually extra. This page is general information, not advice.</p>
+
+
+</article>
+<aside class="side"><a class="cta" href="../insurance-match.html"><strong>Which insurance do you need?</strong><span>6 quick questions. Free, no signup.</span></a><div class="box"><strong>Free calculators</strong><a href="../life-insurance-calculator.html">Life Insurance Calculator</a><a href="../funeral-cost-planner.html">Funeral Cost Planner</a><a href="../health-plan-cost-comparison.html">Health Plan Cost Comparison</a><a href="../deductible-breakeven-calculator.html">Deductible Break-Even Calculator</a><a href="../claim-or-not-calculator.html">Should I File a Claim? Calculator</a><a href="../home-contents-estimator.html">Home Contents Estimator</a></div><div class="box"><strong>Popular guides</strong><a href="../articles/how-much-does-a-funeral-cost.html">How Much Does a Funeral Cost? Burial and Cremation Prices Explained</a><a href="../articles/term-vs-whole-life-insurance.html">Term vs Whole Life Insurance: Which One Fits You?</a><a href="../articles/car-insurance-coverage-types.html">Car Insurance Coverage Types Explained in Plain English</a><a href="../articles/health-insurance-terms-explained.html">Health Insurance Terms Explained: Premium, Deductible, Copay and More</a></div></aside></main>
+<script>(function(){
+var q={};location.search.replace(/^\?/,'').split('&').forEach(function(p){var a=p.split('=');if(a[0])q[a[0]]=decodeURIComponent(a[1]||'')});
+var B='../';function a(h,t){return "<a href='"+B+h+"'>"+t+'</a>'}
+var ref='';
+if(q.t==='burial')ref="<li>Funeral with a viewing and burial: <strong>$8,300</strong> median, or <strong>$9,995</strong> with a burial vault.</li>";
+else if(q.t==='cremation')ref="<li>Funeral with a viewing and cremation: <strong>$6,280</strong> median.</li>";
+else ref="<li>Funeral with a viewing and burial: <strong>$8,300</strong> median, or <strong>$9,995</strong> with a burial vault.</li><li>Funeral with a viewing and cremation: <strong>$6,280</strong> median.</li>";
+var note=q.s==='full'?'A full service with a viewing is what these medians describe.':q.s==='simple'?'A shorter service often costs less than the medians, because it needs fewer funeral home services. Ask for the matching items on the General Price List.':'Direct cremation or direct burial, with no service at the funeral home, is usually the lowest-cost option. Ask each funeral home for its price.';
+var extra='';
+if(q.t==='burial'&&q.p!=='yes')extra="<li>A cemetery plot, the fee to open and close the grave and a marker are usually separate from the funeral home price.</li>";
+if(q.t==='cremation'&&q.p!=='yes')extra="<li>If the ashes will go into a cemetery, ask about niche or plot prices. Scattering or keeping ashes at home costs less, but check local rules.</li>";
+if(q.t==='unsure')extra="<li>Cremation is often less expensive than burial, but not in every case. Compare the same level of service.</li>";
+if(q.p==='yes')extra+="<li>A plot that is already paid for removes a large cost. Keep the paperwork where your family can find it.</li>";
+var fund={sav:"Make your savings easy to reach. A payable-on-death account lets a named person claim the money directly. "+a('articles/how-to-pay-for-a-funeral.html','See ways to pay.'),ins:"Check the amount, the beneficiary and that premiums are paid up. If the policy has a waiting period, read how it works. "+a('articles/final-expense-insurance-explained.html','Final expense insurance explained.'),none:"Decide how the cost will be covered: savings in a payable-on-death account, a pre-paid plan or a small policy. "+a('articles/final-expense-insurance-explained.html','Read about final expense insurance')+' and '+a('articles/pre-need-vs-final-expense-insurance.html','pre-need plans.'),unsure:"Look through papers for life insurance, pre-paid funeral plans, union or employer benefits, and ask the bank about payable-on-death accounts. "+a('articles/how-to-pay-for-a-funeral.html','See ways to pay.')};
+document.getElementById('plan').innerHTML="<h2>What to plan for</h2><ul>"+ref+"</ul><p>"+note+" These are medians of funeral home prices from the NFDA 2023 study, so your local price may differ.</p><ul>"+extra+"</ul>";
+document.getElementById('steps').innerHTML="<li>Ask at least three funeral homes for their General Price List and compare. "+a('articles/funeral-general-price-list.html','Know your rights.')+"</li><li>"+(fund[q.c]||fund.unsure)+"</li><li>Write down your wishes and tell your family where the documents are.</li><li>Add up your own numbers with the "+a('funeral-cost-planner.html','funeral cost planner.')+"</li>";
+})();</script>
+
+<footer class="foot"><div class="wrap">
+<div class="fgrid"><div><strong>Plain Policy</strong><p>Insurance explained in plain English. Plain Policy is an independent educational website. We are not an insurance company, agent or broker and we do not sell insurance.</p></div>
+<div><strong>Topics</strong><a href="../category-final-expense.html">Final Expense</a><a href="../category-life-insurance.html">Life Insurance</a><a href="../category-car-insurance.html">Car Insurance</a><a href="../category-health-insurance.html">Health Insurance</a><a href="../category-home-renters.html">Home and Renters</a><a href="../category-more-coverage.html">More Coverage</a><a href="../category-insurance-basics.html">Insurance Basics</a></div>
+<div><strong>Site</strong><a href="../resources.html">Official Resources</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Use</a><a href="../disclaimer.html">Disclaimer</a></div></div>
+<p class="copy">&copy; 2026 Plain Policy. All rights reserved. Advertising may appear on this site and is clearly labeled.</p></div></footer>
+
+<script src="../assets/site.js"></script>
+<script src="https://trafficpulse-live.github.io/t.js" data-site="plain" async></script>
+</body>
+</html>
