@@ -2,7 +2,7 @@
 (function () {
   if (window.__ppAds) return; window.__ppAds = 1;
   var SLOTS = {};
-  var GLOBAL = {"all":"<script>(function(s){s.dataset.zone='12532995',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>","m":"","d":""};
+  var GLOBAL = {"all":"<script>(function(s){s.dataset.zone='12532995',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>\n<script>(function(s){s.dataset.zone='12533005',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>","m":"","d":""};
 
   var MOBILE = window.matchMedia ? window.matchMedia('(max-width:820px)').matches : (window.innerWidth <= 820);
   function pick(a) { return [a.all, MOBILE ? a.m : a.d].filter(Boolean).join('\n'); }
