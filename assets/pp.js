@@ -1,0 +1,32 @@
+(function () {
+  var d = document;
+  /* mobile menu */
+  var m = d.querySelector('.menu'), n = d.getElementById('nav');
+  function closeNav() { if (n) { n.classList.remove('open'); } if (m) { m.setAttribute('aria-expanded', 'false'); } }
+  if (m && n) {
+    m.addEventListener('click', function () { var o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    n.addEventListener('click', function (e) { var t = e.target; while (t && t !== n) { if (t.tagName === 'A') { closeNav(); return; } t = t.parentNode; } });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+  }
+  /* reading progress bar + header shadow */
+  var bar = d.querySelector('.progress span'), top = d.querySelector('.top'), tick = false;
+  function upd() {
+    tick = false;
+    var h = d.documentElement, s = h.scrollTop || d.body.scrollTop, t = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (t > 0 ? Math.min(100, s / t * 100) : 0) + '%';
+    if (top) { if (s > 8) top.classList.add('stuck'); else top.classList.remove('stuck'); }
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; (window.requestAnimationFrame || setTimeout)(upd); } }, { passive: true });
+  upd();
+  /* gentle reveal for cards */
+  var rv = [].slice.call(d.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -5% 0px' });
+    rv.forEach(function (el, i) { el.style.transitionDelay = ((i % 3) * 70) + 'ms'; io.observe(el); });
+  } else { rv.forEach(function (el) { el.classList.add('in'); }); }
+  /* close button of the mobile ad (the button is added by assets/ads.js) */
+  var x = d.querySelector('.anchor .x');
+  if (x) x.addEventListener('click', function () { var a = d.querySelector('.anchor'); if (a) a.style.display = 'none'; });
+})();
