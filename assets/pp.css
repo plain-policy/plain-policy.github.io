@@ -333,5 +333,15 @@ body{font-size:16.5px}.wrap{padding:0 16px}
 .anchor .x{position:absolute;right:6px;top:-26px;background:#fff;border:1px solid var(--line);border-radius:6px 6px 0 0;cursor:pointer;font-size:18px;line-height:1;padding:3px 9px}
 .ad[data-ad]:empty{display:none}.adb{display:flow-root;max-width:100%}.adb iframe,.adb ins{max-width:100%}
 .anchor:empty{display:none!important}.anchor .adb{min-height:50px}
-@media(max-width:820px){body.has-anchor{padding-bottom:64px}}
+@media(max-width:820px){body.has-anchor{padding-bottom:118px}}
 .adb>div,.adb>ins,.adb>a{margin-left:auto;margin-right:auto}
+
+/* quiz pages: compact header so the question is on the first screen */
+.phero.mini{padding:16px 0 22px;margin-bottom:18px;border-radius:0 0 24px 24px}
+.phero.mini .crumb{display:none}.phero.mini h1{font-size:clamp(21px,3vw,30px)}.phero.mini .lead{font-size:16.5px;margin-top:8px}
+.phero.mini .hico{width:42px;height:42px;border-radius:13px}.phero.mini .hico .ic{width:22px;height:22px}.phero.mini .pmeta{margin-top:10px}.phero.mini>.bigic{width:150px;height:150px;bottom:-40px}
+@media(max-width:600px){.phero.mini{padding:12px 0 16px;margin-bottom:14px}.phero.mini .lead{display:none}.phero.mini .pmeta li:nth-child(2){display:none}.quiz{margin-top:0}}
+/* floating "next page" button on multi-page guides */
+.nextpill{position:fixed;left:14px;bottom:18px;z-index:85;display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 28px);background:linear-gradient(135deg,#2563eb,#0d9488);color:#fff;font-weight:800;font-size:15.5px;line-height:1.2;padding:13px 18px;border-radius:99px;box-shadow:0 12px 28px rgba(37,99,235,.42);text-decoration:none}
+.nextpill:hover{text-decoration:none;color:#fff;transform:translateY(-2px)}.nextpill b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.24);font-size:15px}
+@media(max-width:820px){body.has-anchor .nextpill{bottom:132px}}

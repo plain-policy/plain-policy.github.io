@@ -26,6 +26,15 @@
     }, { rootMargin: '0px 0px -5% 0px' });
     rv.forEach(function (el, i) { el.style.transitionDelay = ((i % 3) * 70) + 'ms'; io.observe(el); });
   } else { rv.forEach(function (el) { el.classList.add('in'); }); }
+  /* later pages of a multi-page guide: compact header so the text starts higher */
+  if (/-p\d+\.html$/.test(location.pathname)) { var ph = d.querySelector('.phero'); if (ph) ph.classList.add('mini'); }
+  /* floating "next page" button: multi-page guides get a button that is always in reach (last page -> next guide) */
+  var art = d.querySelector('article.art'), nx = null, lab = 'Next page';
+  if (art && /\/articles\//.test(location.pathname)) {
+    [].forEach.call(art.querySelectorAll('a.cta'), function (a) { var s = a.querySelector('strong'); if (!nx && s && /^Next page/.test(s.textContent)) nx = a; });
+    if (!nx) { nx = art.querySelector('.grid a.card'); lab = 'Next guide'; }
+    if (nx) { var np = d.createElement('a'); np.className = 'nextpill'; np.href = nx.getAttribute('href'); np.innerHTML = lab + ' <b>&rarr;</b>'; d.body.appendChild(np); }
+  }
   /* close button of the mobile ad (the button is added by assets/ads.js) */
   var x = d.querySelector('.anchor .x');
   if (x) x.addEventListener('click', function () { var a = d.querySelector('.anchor'); if (a) a.style.display = 'none'; });
