@@ -30,9 +30,13 @@
   if (/-p\d+\.html$/.test(location.pathname)) { var ph = d.querySelector('.phero'); if (ph) ph.classList.add('mini'); }
   /* floating "next page" button: multi-page guides get a button that is always in reach (last page -> next guide) */
   var art = d.querySelector('article.art'), nx = null, lab = 'Next page';
-  if (art && /\/articles\//.test(location.pathname)) {
-    [].forEach.call(art.querySelectorAll('a.cta'), function (a) { var s = a.querySelector('strong'); if (!nx && s && /^Next page/.test(s.textContent)) nx = a; });
-    if (!nx) { nx = art.querySelector('.grid a.card'); lab = 'Next guide'; }
+  if (art) {
+    var dn = art.querySelector('a[data-next]');
+    if (dn) { nx = dn; lab = dn.getAttribute('data-next'); }
+    else if (/\/articles\//.test(location.pathname)) {
+      [].forEach.call(art.querySelectorAll('a.cta'), function (a) { var s = a.querySelector('strong'); if (!nx && s && /^Next page/.test(s.textContent)) nx = a; });
+      if (!nx) { nx = art.querySelector('.grid a.card'); lab = 'Next guide'; }
+    }
     if (nx) { var np = d.createElement('a'); np.className = 'nextpill'; np.href = nx.getAttribute('href'); np.innerHTML = lab + ' <b>&rarr;</b>'; d.body.appendChild(np); }
   }
   /* close button of the mobile ad (the button is added by assets/ads.js) */
